@@ -29,6 +29,10 @@
 #include <netdb.h>
 #include <poll.h>
 #include <sys/socket.h>
+// SOCKETADDRESS below embeds sockaddr_in and sockaddr_in6 by value, so their full definitions have
+// to be visible. glibc's <netdb.h> happens to pull <netinet/in.h> in transitively; bionic's does
+// not, leaving both types incomplete.
+#include <netinet/in.h>
 
 /************************************************************************
  * Macros and constants
